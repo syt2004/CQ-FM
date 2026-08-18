@@ -1,0 +1,51 @@
+{
+  "project": "CQ-FM",
+  "platform": "Windows",
+  "baseline": {
+    "policy": "smolvla",
+    "checkpoint": "checkpoints/smolvla_metaworld",
+    "environment": "metaworld",
+    "camera_profile": "lerobot",
+    "observation_key_map": {
+      "observation.image": "observation.images.camera1"
+    },
+    "cq_enabled": false,
+    "stage3_enabled": false
+  },
+  "method": {
+    "stage1": "CQ-FM/artifacts/runs/stage1/mt50_full_seed1000/checkpoints/best.pt",
+    "stage2": "CQ-FM/artifacts/stage2_interpolation/alpha_025_step_001600",
+    "stage2_interpolation_alpha": 0.25,
+    "stage3_target": "CQ-FM/artifacts/runs/stage3/mt50_target_full/checkpoints/best.pt",
+    "execution_horizon": 5
+  },
+  "evaluation": {
+    "tasks": ["reach-v3", "button-press-v3", "push-v3"],
+    "seed": 6000,
+    "episodes_per_task": 10,
+    "batch_size": 1,
+    "async_envs": false,
+    "primary_metric": "success_rate",
+    "result_root": "CQ-FM/artifacts/evaluations/heldout_screen/alpha_025_seed_6000_n_10_h_5",
+    "safety_metrics": [
+      "flying_failure_rate",
+      "action_bound_violation_rate",
+      "nonfinite_rate",
+      "action_saturation_rate",
+      "velocity_rms",
+      "acceleration_rms",
+      "jerk_rms"
+    ]
+  },
+  "retained_results": {
+    "smolvla_success_percent": 73.33333333333333,
+    "cqfm_stage2_success_percent": 73.33333333333333,
+    "cqfm_stage2_stage3_success_percent": 76.66666666666667,
+    "smolvla_mean_max_reward": 6.075983555375451,
+    "cqfm_mean_max_reward": 6.277186872341733,
+    "smolvla_jerk_rms": 0.33999213351571095,
+    "cqfm_jerk_rms": 0.3270560976242672,
+    "all_rollouts_safe": true
+  },
+  "claim_scope": "CQ-FM outperforms SmolVLA under the fixed three-task protocol; this is not a full MT50 claim."
+}
