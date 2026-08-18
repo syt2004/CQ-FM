@@ -148,17 +148,6 @@ Every run contains `protocol.json`, `eval_info.json`, MP4 videos, task success,
 reward, jerk, action-bound violations, non-finite actions, flying-failure rate,
 and Stage-3 correction diagnostics.
 
-## Retained three-task result
-
-| Task | Released SmolVLA | CQ-FM Stage 2 | Full CQ-FM |
-|---|---:|---:|---:|
-| Reach v3 | 50% | 50% | 50% |
-| Button Press v3 | 100% | 100% | 100% |
-| Push v3 | 70% | 70% | **80%** |
-| Macro / 30 episodes | 73.33% | 73.33% | **76.67%** |
-
-This is a scoped result under the fixed three-task held-out protocol, not a
-claim over the complete MT50 benchmark.
 
 ## Important files
 
